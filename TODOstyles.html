@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO TASK</title>
+    <link rel="icon"
+        href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpMgLPLkS2sPV5gFi0RheBeZki-aggGLMEvw&s">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: pink;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .todo-container {
+
+            width: 100%;
+            max-width: 450px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            display: flex;
+            gap: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        input {
+
+            flex: 1;
+            padding: 12px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        /* Add Button */
+        .add-btn {
+            background-color: green;
+        }
+
+        .add-btn:hover {
+            background-color: blue;
+        }
+
+        /* Delete Button */
+        .delete-btn {
+            background-color: red;
+        }
+
+        .delete-btn:hover {
+            background-color: blue;
+        }
+
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background-color: #f9f9f9;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            word-break: break-word;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        /* Tablet Responsive */
+        @media (max-width: 768px) {
+
+            .todo-container {
+                max-width: 90%;
+            }
+
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 500px) {
+
+            .form-section {
+                flex-direction: column;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .todo-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .delete-btn {
+                width: 100%;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="todo-container">
+        <h1>Todo App</h1>
+        <div class="form-section">
+            <input type="text" id="taskInput" placeholder="Enter task">
+            <button class="add-btn" onclick="addTask()">
+                Add Task
+            </button>
+        </div>
+        <ul class="todo-list" id="todoList">
+            <li class="todo-item">
+                <span>HTML<br>
+                      Added on: 26/5/2026 at 04:03 pm</span>
+                <button class="delete-btn" onclick="deleteTask(this)">
+                    Delete
+                </button>
+            </li>
+        </ul>
+    </div>
+    <script>
+
+    function addTask() {
+
+        let input = document.getElementById("taskInput");
+
+        let task = input.value.trim();
+
+        /* Validation */
+        if (task === "") {
+            alert("Please enter a task");
+            return;
+        }
+
+        /* Current Date and Time */
+        let now = new Date();
+
+        let date = now.toLocaleDateString();
+
+        let time = now.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+        let li = document.createElement("li");
+
+        li.className = "todo-item";
+
+        li.innerHTML = `
+            <div>
+                <span>${task}</span>
+                <br>
+                <small>
+                    Added on: ${date} at ${time}
+                </small>
+            </div>
+
+            <button class="delete-btn" onclick="deleteTask(this)">
+                Delete
+            </button>
+        `;
+
+        document.getElementById("todoList").appendChild(li);
+
+        input.value = "";
+    }
+
+    function deleteTask(button) {
+
+        button.parentElement.remove();
+
+    }
+
+</script>
+</body>
+</html>
